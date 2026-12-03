@@ -1,0 +1,11 @@
+{
+  "name": "berziiii-agent-config",
+  "version": "1.0.0",
+  "description": "Personal agent instructions, code guidelines, and portable skills.",
+  "private": true,
+  "pi": {
+    "skills": [
+      "skills"
+    ]
+  }
+}
