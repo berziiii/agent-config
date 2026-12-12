@@ -12,7 +12,7 @@ Personal instructions, code guidelines, and skills for Pi, Claude Code, Codex, a
   - `code-review.md`: Evidence-led code review rubric, severity scale, and comment style.
   - `testing.md`: Falsifiability, test doubles, boundary stubbing, and verification rules.
   - `git-and-prs.md`: Commit, PR description, stacked-branch, and review-thread standards.
-- `skills/`: Portable skills (`create-pr`, `explorer`, `test-coverage`, `writer`).
+- `skills/`: Portable, harness-agnostic skills (`create-pr`, `driver`, `explorer`, `reviewer`, `test-coverage`, `writer`).
 - `setup.sh`: Creates per-file and per-skill symlinks into Pi, Claude Code, and Codex directories without overwriting conflicts unless `--backup` is passed.
 - `package.json`: Pi package manifest exposing `skills/` only.
 

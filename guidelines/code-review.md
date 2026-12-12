@@ -21,9 +21,10 @@ Multiple `MEDIUM` items do not become blocking by accumulation. If several items
 ## Grounding & Context
 
 1. **Load repo conventions first**: Check nearest `AGENTS.md`, `README.md`, `TESTING.md`, and lint config before flagging style or pattern issues. Verify a rule's include/exclude scope before citing it.
-2. **Stacked PRs**: Diff against the parent branch, not `main`. Treat each PR in a stack as independently deployable — descendants, future consumers, cleanup, and rollbacks do not exist yet when this PR ships.
-3. **PR scope**: Recommend splitting PRs that mix unrelated objectives or exceed ~1,000 reviewable lines (excluding lockfiles, snapshots, and generated files).
-4. **Existing discussion**: Read comments from all authors (human and bot). Prioritize human threads first and do not repeat already rejected findings without new evidence.
+2. **Inspect exact PR head**: Verify line numbers, unchanged callers, and files missing from a stale or sparse checkout against the PR's actual head revision rather than assuming the local working tree matches.
+3. **Stacked PRs**: Diff against the parent branch, not `main`. Treat each PR in a stack as independently deployable — descendants, future consumers, cleanup, and rollbacks do not exist yet when this PR ships.
+4. **PR scope**: Recommend splitting PRs that mix unrelated objectives or exceed ~1,000 reviewable lines (excluding lockfiles, snapshots, and generated files).
+5. **Existing discussion**: Read comments from all authors (human and bot). Prioritize human threads first and do not repeat already rejected findings without new evidence.
 
 ## What to Check
 
@@ -43,6 +44,7 @@ Multiple `MEDIUM` items do not become blocking by accumulation. If several items
 - **Security**: Require a concrete attack scenario, not theoretical hardening.
 - **Performance**: Require an affected workload and scaling mechanism (for example, N+1 on unbounded rows, O(n^2) on request path, hot-loop allocation).
 - **Architecture**: Require a violated contract or demonstrated coupling cost, not abstract taste.
+- **Simplicity & Over-Engineering**: Flag speculative abstractions, dead code, unnecessary indirection, or bloated helpers when a materially simpler design keeps the same guarantees. Keep these non-blocking (`MEDIUM`) unless the complexity directly introduces a bug or failure mode.
 
 ### Code Comments
 - Apply the global Code Comments rule.
