@@ -17,7 +17,7 @@ Assess test coverage for the current branch's diff, and — when editing is requ
 ### 1. Inspect the Branch and Repo Conventions
 
 1. Determine `<base>`: use the existing PR's base branch when one exists, the parent branch for stacked branches, or the repository's default branch otherwise.
-2. Inspect both committed changes (`git diff <base>...HEAD`) and pending working-tree changes (`git status`, `git diff`, plus relevant untracked files).
+2. Inspect all local change layers: committed branch changes (`git diff <base>...HEAD`), staged changes (`git diff --cached`), unstaged changes (`git diff`), and untracked files (`git status`).
 3. Read the repository's `AGENTS.md`, `README.md`, or CI config first for exact test and lint commands.
 4. If no instructions define commands, detect the runner from project files (`Gemfile`, `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`).
 5. List every added, modified, or removed behavior, public contract, branch, and error path.

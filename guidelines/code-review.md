@@ -12,7 +12,7 @@ Personal standards for reviewing pull requests and local diffs. Repository-speci
 ## Severity Scale
 
 - **CRITICAL (must fix)**: Production breakage, security vulnerability with an attack path, data loss, or silent data corruption.
-- **HIGH (should fix)**: Correctness bug, violated contract, materially false test confidence, or violation of an applicable required rule (`MUST`, `never`, or an explicit hard rule).
+- **HIGH (should fix)**: Correctness bug, violated contract, materially false test confidence, or violation of an applicable required rule (`MUST`, `never`, or an explicit hard rule — except narrating-comment style, which stays `MEDIUM`/`LOW` unless misleading or stale).
 - **MEDIUM (consider, non-blocking)**: Design clarity, avoidable allocations, non-required style improvements, or maintainability improvements.
 - **LOW (nice-to-have)**: Minor polish.
 

@@ -4,7 +4,11 @@ Provider commands for reading pull requests and discussion threads. If the activ
 
 ## Get the Diff & Metadata
 
-- Local branch: `git diff <base>...HEAD` (`--stat`, `--name-only`).
+- Local changes (inspect all layers):
+  - Committed branch diff: `git diff <base>...HEAD` (`--stat`, `--name-only`).
+  - Staged changes: `git diff --cached`.
+  - Unstaged changes: `git diff`.
+  - Untracked files: `git status`.
 - GitHub PR:
   - `gh pr view <number> --json url,title,body,baseRefName,headRefName,headRefOid,state,isDraft,files,commits`
   - `gh pr diff <number>`
@@ -25,6 +29,6 @@ When whether a review thread is still open or outdated affects the verdict, also
 
 Check whether CI failures belong to superseded commits before reporting red CI.
 
-## Posting (Only When Explicitly Authorized)
+## Posting (Comments Only, When Explicitly Authorized)
 
-Never post, approve, or merge unprompted. When explicitly asked to post a comment review, verify every inline path and line against the PR's current `head_sha` first.
+**NEVER approve or merge pull requests.** Never post review comments unprompted. When explicitly asked to post a comment review, verify every inline path and line against the PR's current `head_sha` first.

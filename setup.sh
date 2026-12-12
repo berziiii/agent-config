@@ -63,6 +63,14 @@ TIMESTAMP="$(date +%Y%m%d%H%M%S)"
 BACKUP_ROOT=""
 CODEX_DIR="${CODEX_HOME:-$HOME/.codex}"
 
+if [ -d "$CODEX_DIR" ]; then
+  CODEX_REAL="$(cd -P "$CODEX_DIR" && pwd)"
+  if [ "$CODEX_REAL" = "$SCRIPT_DIR" ]; then
+    echo "Error: CODEX_HOME ($CODEX_DIR) resolves to this repository ($SCRIPT_DIR); refusing to run." >&2
+    exit 1
+  fi
+fi
+
 CONTEXT_TARGETS=(
   "$HOME/.pi/agent/AGENTS.md"
   "$HOME/.claude/CLAUDE.md"
@@ -92,11 +100,35 @@ ensure_backup_root() {
   fi
 }
 
+resolve_physical_path() {
+  local path="$1"
+  if [ -d "$path" ] && [ ! -L "$path" ]; then
+    (cd -P "$path" && pwd)
+    return 0
+  fi
+  local dir base resolved_dir
+  dir="$(dirname "$path")"
+  base="$(basename "$path")"
+  if [ -d "$dir" ]; then
+    resolved_dir="$(cd -P "$dir" && pwd)"
+    printf '%s/%s\n' "$resolved_dir" "$base"
+  else
+    printf '%s\n' "$path"
+  fi
+}
+
 link_entry() {
   local source="$1"
   local target="$2"
-  local target_dir
+  local target_dir source_real target_real
   target_dir="$(dirname "$target")"
+  source_real="$(resolve_physical_path "$source")"
+  target_real="$(resolve_physical_path "$target")"
+
+  if [ "$target_real" = "$source_real" ]; then
+    echo "Error: refusing to link $target onto its own source $source" >&2
+    exit 1
+  fi
 
   if [ -L "$target" ]; then
     local current

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Personal agent instructions, code guidelines, and portable skills.",
   "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "pi": {
     "skills": [
       "skills"

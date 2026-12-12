@@ -26,7 +26,7 @@ When the request concerns a prior incident, failed deploy, revert, or failed rev
 4. **Verify:** Run focused tests, lint, and type checks appropriate to the change. Check deployment and rollback compatibility ([../reviewer/references/analysis-discipline.md](../reviewer/references/analysis-discipline.md)) and record exact commands and observed results.
 5. **Review:** When review is required:
    - If the host supports read-only review subagents or teammates, dispatch one independent read-only reviewer against the completed diff using the [reviewer skill](../reviewer/SKILL.md) with requirements, acceptance criteria, changed paths, repo rules, and observed verification.
-   - If the host does not support subagents, perform an explicit self-review pass following [../reviewer/SKILL.md](../reviewer/SKILL.md) and clearly report that independent delegated review was unavailable.
+   - If the host does not support subagents, complete a full self-review pass following [../reviewer/SKILL.md](../reviewer/SKILL.md) and disclose `"Self-reviewed (independent subagent unavailable)"` in the final report. Never present self-review as independent review.
    - Escalate to focused specialist lenses only for a concrete unresolved gap or an explicit deep-review request.
 6. **Finish:** Resolve verified findings, rerun affected checks, report changed paths and observed verification, and ask before any git commit, push, or PR creation.
 
@@ -42,8 +42,8 @@ When asked to draft or update a PR title or description, follow the [create-pr s
 
 Work is complete only when:
 - Every requested behavior and negative constraint maps to inspected code and a falsifiable check.
-- All required verification checks ran and passed with observed output reported.
-- Required review findings are resolved or explicitly deferred by the user.
+- All required verification checks (tests, lint, type checks) ran and passed with observed output reported.
+- Required review ran — via an independent reviewer when the host supports subagents, or via an explicit disclosed self-review pass on single-agent hosts — and all verified blocking findings are resolved or explicitly deferred by the user.
 - Green tests are never presented alone as proof of non-breaking production behavior.
 
-If any required verification check or independent review cannot run, stop and report the change as **unverified, not ready** — state the exact gap instead of claiming completion.
+If any required verification check cannot run (or independent review fails on a host where it is available), stop and report the change as **unverified, not ready** instead of claiming completion.

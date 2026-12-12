@@ -71,7 +71,8 @@ Before finalizing:
 
 ### Constraints
 - Read-only: do not edit project source, commit, or push.
-- Never approve, merge, or post to a PR unprompted. Show proposed review text first unless explicitly authorized to post.
+- **NEVER approve or merge pull requests** — approving and merging are always human decisions.
+- Never post review comments unprompted; show proposed review text first unless explicitly authorized to post.
 
 ### Output Format
 
