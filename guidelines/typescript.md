@@ -15,6 +15,13 @@ Personal standards for writing and reviewing TypeScript, JavaScript, and React c
 - Check explicitly (`value === undefined`, `value == null`) rather than relying on truthiness when `""`, `0`, or `false` are valid values.
 - Keep external identifiers and values (IDs, model names, keys) exact as received; do not trim, change case, or apply CSS `text-transform` unless requirements call for it.
 
+## Frontend File Organization
+
+- Organize frontend code by the page, route, or feature that owns it. Follow the framework's route conventions.
+- Keep components, data loaders, actions, GraphQL operations, and tests next to their owner. Keep server-only code out of browser bundles.
+- Name files and directories after the screen or behavior they support. Do not group feature-specific files in app-wide `components/`, `graphql/`, or `server/` directories solely by file type.
+- Move code to a shared directory when multiple owners need the same contract. Keep app-wide infrastructure, such as the GraphQL client and generated types, in a shared location.
+
 ## React State & Effects
 
 - Derive values during render instead of duplicating state via `useState` + `useEffect` synchronization; duplicated state diverges easily.
